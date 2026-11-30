@@ -47,24 +47,18 @@ class MainActivity : ComponentActivity  (){ // means call constructor from paren
     private var bluetoothAdapter: BluetoothAdapter? = null
     private var gattServer : BluetoothGattServer? = null
 
-
+    //add variables to service:
+    var charactericticProperties = PROPERTY_READ or PROPERTY_WRITE or PROPERTY_NOTIFY
+    val newCharacteristic = BluetoothGattCharacteristic(UUID.fromString("0000180D-0000-1000-8000-00805F9B34FB"), charactericticProperties, PERMISSION_READ or PERMISSION_WRITE)
     private var clientDevice : BluetoothDevice? = null
-
 
     //this gets called first on loading
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        //add variables to service:
-        var charactericticProperties = PROPERTY_READ or PROPERTY_WRITE or PROPERTY_NOTIFY
-        val newCharacteristic =
-            BluetoothGattCharacteristic(UUID.fromString("0000180D-0000-1000-8000-00805F9B34FB"),
-                charactericticProperties, PERMISSION_READ or PERMISSION_WRITE)
-
         newCharacteristic.setValue("10") //setting var = 10
         //this implements the server functions:
         val gattCallbacks = object: BluetoothGattServerCallback() {
-
 
             //client is uploading data to the server:
             override fun onCharacteristicWriteRequest(
@@ -149,7 +143,7 @@ class MainActivity : ComponentActivity  (){ // means call constructor from paren
 
                gattServer = bluetoothManager?.openGattServer(this, gattCallbacks )
 
-                var gattService = BluetoothGattService(  UUID.fromString("0000180D-0000-1000-8000-00805F9B34FB"),
+                val gattService = BluetoothGattService(  UUID.fromString("0000180D-0000-1000-8000-00805F9B34FB"),
                     BluetoothGattService.SERVICE_TYPE_PRIMARY)//??
 
                 gattService.addCharacteristic(newCharacteristic) //add the characteristic to the service
